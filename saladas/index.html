@@ -11,7 +11,7 @@
 html,body{height:100%}
 body{background:radial-gradient(ellipse at 50% -10%,#1d3a22 0,#0c120d 60%);color:var(--ink);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
 .card{position:relative;display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:900px;min-height:620px;background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-.photo{position:relative;background:#000 url(img/foto.jpg) 42% center/cover no-repeat}
+.photo{position:relative;background:#000 url(img/foto.jpg) 75% center/cover no-repeat}
 .photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0) 45%,#000 100%)}
 .copy{display:flex;flex-direction:column;justify-content:center;padding:44px 40px 44px 8px}
 .kicker{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:.02em;margin-bottom:18px}
@@ -32,13 +32,11 @@ h1 em{display:block;font-weight:400;color:var(--rose)}
  .photo:after{background:linear-gradient(180deg,rgba(0,0,0,0) 50%,#000 100%)}
  .copy{padding:6px 24px 30px}
 }
-.card{grid-template-columns:1fr;max-width:520px;min-height:0}
-.copy{padding:48px 28px 36px;text-align:center}
-.kicker{justify-content:center}
 </style>
 </head>
 <body>
 <main class="card">
+  <div class="photo" role="img" aria-label="Carla Menezes"></div>
   <div class="copy">
     <p class="kicker">Carla Menezes <i></i></p>
     <h1>Receba suas<em>receitas aqui.</em></h1>
