@@ -31,7 +31,7 @@ const ROTEIRO={
  "abertura": [
   {
    "t": "txt",
-   "v": "Oi! Que alegria ter você aqui 🤍 Sou a assistente da Carla Menezes.\n\nA Carla ensina mulheres a comer salada que enche, sem gosto de dieta e sem passar vontade.\n\nSe você chegou até aqui, é porque quer comer melhor sem viver de alface com tomate, né? 🥗",
+   "v": "Oi! Que alegria ter você aqui 🤍 Sou a assistente da Carla Menezes.\n\nA Carla é nutricionista e há mais de 8 anos ensina mulheres a comer salada que enche, sem gosto de dieta e sem passar vontade.\n\nSe você chegou até aqui, é porque quer comer melhor sem viver de alface com tomate, né? 🥗",
    "d": 4
   },
   {
@@ -40,7 +40,7 @@ const ROTEIRO={
   },
   {
    "t": "txt",
-   "v": "A Carla montou mais de 100 receitas de salada e molho!\n\n🥗✨ São receitas simples, baratas e que você faz com o que já tem na geladeira e na feira.\n\nEu vou te explicar como funciona o método dela, e como você pode contribuir com um valor simbólico pra manter esse trabalho vivo! Dá pra comer bem, desinchar e ainda gastar menos no mês 💚",
+   "v": "A Carla montou mais de 100 receitas de salada e molho que já ajudaram mais de 6.200 mulheres no Brasil!\n\n🥗✨ São receitas simples, baratas e que você faz com o que já tem na geladeira e na feira.\n\nEu vou te explicar como funciona o método dela, e como você pode contribuir com um valor simbólico pra manter esse trabalho vivo! Dá pra comer bem, desinchar e ainda gastar menos no mês 💚",
    "d": 7
   },
   {
@@ -49,7 +49,7 @@ const ROTEIRO={
   },
   {
    "t": "audio",
-   "v": "https://track.nexustracker.online/f/s19bc0000de/saudacao-v2.mp3",
+   "v": "https://track.nexustracker.online/f/s19bc0000de/saudacao-carla-humanizada.mp3",
    "cap": ""
   },
   {
@@ -219,7 +219,7 @@ const ROTEIRO={
   },
   {
    "t": "audio",
-   "v": "https://track.nexustracker.online/f/s19bc0000de/pedido-v3.mp3",
+   "v": "https://track.nexustracker.online/f/s19bc0000de/pedido-carla-humanizado.mp3",
    "cap": ""
   },
   {
