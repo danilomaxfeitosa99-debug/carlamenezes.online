@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12432b">
+<title>Carla Menezes · Receitas de salada que enchem</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Nunito,system-ui,sans-serif;background:#fbf6ec;color:#23352a;line-height:1.5;padding-bottom:104px}
+.wrap{max-width:480px;margin:0 auto;padding:0 18px}
+header{background:#12432b;color:#fff;text-align:center;padding:13px;font-weight:900;letter-spacing:.3px}
+header b{color:#ffc83d}
+.hero{position:relative;max-width:480px;margin:0 auto}
+.hero img{display:block;width:100%;height:auto}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:30px;background:linear-gradient(transparent,#fbf6ec)}
+.tag{position:absolute;z-index:1;left:14px;top:14px;background:#fff;border-radius:999px;padding:8px 16px 8px 12px;box-shadow:0 6px 20px #0002;font-weight:800;font-size:14px;display:flex;gap:8px;align-items:center}
+.tag i{width:10px;height:10px;border-radius:50%;background:#2fbf5f}
+h1{font-family:Fraunces,serif;font-weight:900;font-size:34px;line-height:1.12;color:#12432b;text-align:center;margin-top:6px}
+h1 em{font-style:normal;color:#d9661f}
+.sub{text-align:center;font-size:17px;margin:12px 0 20px}
+.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:68px;border-radius:18px;background:linear-gradient(#2ecc5e,#1c9e45);color:#fff;text-decoration:none;font-weight:900;font-size:20px;box-shadow:0 5px 0 #12702f,0 12px 26px #1c9e4555;animation:p 1.8s infinite}
+.btn small{font-weight:700;font-size:13px;opacity:.95}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #12702f}
+@keyframes p{50%{transform:scale(1.025)}}
+@media(prefers-reduced-motion:reduce){.btn{animation:none}}
+.trust{text-align:center;font-size:13px;color:#5c6e61;margin-top:14px;font-weight:700}
+h2{font-family:Fraunces,serif;font-size:26px;color:#12432b;text-align:center;margin:38px 0 16px;line-height:1.2}
+.card{background:#fff;border-radius:18px;padding:15px 16px;margin-bottom:11px;display:flex;gap:14px;align-items:center;box-shadow:0 4px 16px #12432b12}
+.card span{font-size:28px;width:52px;height:52px;flex:none;display:grid;place-items:center;border-radius:14px;background:#f3ecdd}
+.card b{display:block;color:#12432b}
+.card p{font-size:14px;color:#5c6e61}
+.shot{display:block;width:100%;border-radius:20px;box-shadow:0 14px 34px #0003;margin-bottom:20px}
+.steps{background:#12432b;color:#fff;border-radius:22px;padding:6px 20px;counter-reset:s;list-style:none}
+.steps li{counter-increment:s;display:flex;gap:14px;padding:16px 0;border-bottom:1px solid #ffffff22;font-weight:700}
+.steps li:last-child{border:0}
+.steps li:before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;background:#ffc83d;color:#12432b;display:grid;place-items:center;font-weight:900}
+footer{margin-top:36px;text-align:center;font-size:12px;color:#7d8b81;padding:0 18px}
+footer a{color:inherit}
+.fix{position:fixed;left:0;right:0;bottom:0;padding:12px 18px calc(14px + env(safe-area-inset-bottom));background:#fbf6ecf2;border-top:1px solid #12432b14;}
+.fix .btn{max-width:444px;margin:0 auto;min-height:60px}
+</style>
+</head>
+<body>
+<header>🥗 Receitas da <b>Carla Menezes</b></header>
+<div class="hero">
+  <img src="img/carla.jpg" alt="Carla Menezes">
+  <div class="tag"><i></i>Carla Menezes</div>
+</div>
+<main class="wrap">
+  <h1>Salada que <em>enche de verdade</em></h1>
+  <p class="sub">Mais de 100 receitas de salada e molho para virar prato principal, com o que você já tem na geladeira e na feira.</p>
+  <a class="btn go" id="topo" href="chat/">QUERO AS RECEITAS 🥗<small>Falar com a equipe da Carla agora</small></a>
+  <p class="trust">💚 Receba primeiro. Contribua com o que seu coração mandar, só se gostar.</p>
+
+  <h2>Cansou de alface com tomate?</h2>
+  <div class="card"><span>🥗</span><div><b>50 saladas que enchem</b><p>Prato principal, com proteína, custo e tempo de preparo.</p></div></div>
+  <div class="card"><span>🫙</span><div><b>Saladas no pote</b><p>A semana pronta em 1 hora, dura até 5 dias.</p></div></div>
+  <div class="card"><span>🥣</span><div><b>50 molhos</b><p>Cremosos, cítricos e leves, sem maionese.</p></div></div>
+  <div class="card"><span>🎁</span><div><b>Extras</b><p>Saladas para desinchar, mais saladas e 10 molhos.</p></div></div>
+  <a class="btn go" href="chat/">QUERO RECEBER AGORA<small>Leva menos de 1 minuto para começar</small></a>
+
+  <h2>Como funciona</h2>
+  <ol class="steps">
+    <li>Você conversa rapidinho por aqui.</li>
+    <li>Recebe os materiais e confere com calma.</li>
+    <li>Gostou? Contribua com o que seu coração mandar.</li>
+  </ol>
+</main>
+<footer>
+  <p>Fonts Nexus Ltda · CNPJ 67.232.158/0001-68<br><a href="termos.html">Termos</a> · <a href="privacidade.html">Privacidade</a></p>
+</footer>
+<div class="fix" id="fix"><a class="btn go" href="chat/">QUERO AS RECEITAS 🥗</a></div>
+<script src="https://track.nexustracker.online/t.js" data-api="https://track.nexustracker.online" defer></script>
+<script>
+(function(){
+var T='https://track.nexustracker.online',API=T+'/pix',q=new URLSearchParams(location.search),o={};
+['gclid','gbraid','wbraid','ttclid','utm_source','utm_medium','utm_campaign','utm_content','utm_term','campaign_id','adgroup_id','creative_id','acct'].forEach(function(k){if(q.get(k))o[k]=q.get(k)});
+var sid=localStorage.getItem('pn_sid');if(!sid){sid=Date.now().toString(36)+Math.random().toString(36).slice(2,12);localStorage.setItem('pn_sid',sid)}
+if(Object.keys(o).length)localStorage.setItem('pn_origem',JSON.stringify(o));else{try{o=JSON.parse(localStorage.getItem('pn_origem')||'{}')}catch(e){}}
+function code(){var c=window.tkRef&&window.tkRef();if(c)localStorage.setItem('pn_code',c);return c||localStorage.getItem('pn_code')||''}
+function ev(e,l){try{fetch(API+'/evento',{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({sid:sid,ev:e,l:l||'',code:code(),origem:o})}).catch(function(){})}catch(x){}}
+ev('pressel','Viu a pressel');setTimeout(code,2500);
+document.querySelectorAll('.go').forEach(function(a){
+  a.href='chat/'+location.search;
+  a.addEventListener('click',function(e){
+    e.preventDefault();var c=code();
+    try{if(c)fetch(T+'/api/pass',{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({code:c})}).catch(function(){})}catch(x){}
+    ev('cta','Clicou em Quero as receitas');
+    setTimeout(function(){location.replace(a.href)},180);   // replace: a pressel sai do histórico
+  });
+});
+})();
+</script>
+</body>
+</html>
