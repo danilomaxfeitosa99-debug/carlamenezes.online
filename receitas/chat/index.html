@@ -184,18 +184,30 @@ async function roda(){
   rodando=false;
   if(S.bloco==='fone_ok'||S.bloco==='fone_pula'){ir('abertura');return}
   if(S.bloco==='inicio'){S.fase='fone';save();pedeFone();return}
-  S.fase=(S.bloco==='pago2'||S.bloco==='fim_sem_upsell')?'fim':'aguardando';save();opcoes();
+  var pt=ponto(S.bloco);S.fase=(pt==='pago2'||pt==='fim_sem_upsell')?'fim':'aguardando';
+  if(S.ponto!==pt){S.ponto=pt;S.desde=Date.now();S.seg=0}
+  save();opcoes();
 }
 // botões de resposta rápida: texto que o lead "envia" e o caminho que segue
-var OPCOES={abertura:[['✅ Sim, pode enviar!','entrega'],['Agora não','recusa']],
-  insiste:[['✅ SIM','entrega'],['Agora não','recusa']],
-  volta0:[['✅ Sim, pode enviar!','entrega'],['Agora não','recusa']],
-  recusa:[['🥗 Mudei de ideia, pode enviar','entrega']],
+var SIMNAO=[['✅ Sim, pode enviar!','entrega'],['Agora não','recusa']];
+var OPCOES={abertura:SIMNAO,insiste:SIMNAO,preco:SIMNAO,duvida:SIMNAO,golpe:SIMNAO,volta0:SIMNAO,
+  recusa:[['✅ Sim, quero por R$ 9,90','entrega_ds'],['Não, obrigada(o)','fim_nao']],
+  fim_nao:[['🥗 Mudei de ideia, pode enviar','entrega_ds']],
   pago:[['✅ Pode mostrar!','kitlista'],['Agora não','fim_sem_upsell']],
   kitlista:[['✅ SIM, quero o Kit','kit'],['Agora não','fim_sem_upsell']]};
+// em que ponto do funil a pessoa está (as continuações e respostas não mudam o ponto)
+function ponto(b){
+  if(b==='entrega_ds'||/^entrega_/.test(b))return 'entrega';
+  if(/^abertura_/.test(b))return 'abertura';
+  if(b==='recusa_nada')return 'recusa';
+  if(/^kit_/.test(b))return 'kit';
+  if(b==='pago2_f1')return 'pago2';
+  if(b==='fim_f1')return 'fim_sem_upsell';
+  return b;
+}
 function semOpcoes(){var o=document.getElementById('ops');if(o)o.remove()}
 function opcoes(){
-  semOpcoes();var L=OPCOES[S.bloco];if(S.fase!=='aguardando'||!L)return;
+  semOpcoes();var L=OPCOES[ponto(S.bloco)];if(S.fase!=='aguardando'||!L)return;
   var o=el('div');o.id='ops';
   L.forEach(function(x){var b=el('button');b.type='button';b.textContent=x[0];b.onclick=function(){if(S.fase!=='aguardando')return;
       
@@ -204,7 +216,7 @@ function opcoes(){
 }
 // Pix: um código por lead, confirmado pelo servidor
 var API='https://track.nexustracker.online/pix';
-var NOMES={volta0:'Voltou (WhatsApp)',volta:'Voltou (WhatsApp) · Pix',volta2:'Voltou (WhatsApp) · 2ª contribuição',inicio:'Início',fone_ok:'Início',fone_pula:'Início',abertura:'Abertura',entrega:'Material e Pix',recusa:'Agora não',insiste:'Insistência',pago:'Presente',kitlista:'Oferta do Kit',kit:'Kit e 2ª contribuição',pago2:'Fim',fim_sem_upsell:'Fim'};
+var NOMES={volta0:'Voltou (WhatsApp)',volta:'Voltou (WhatsApp) · Pix',volta2:'Voltou (WhatsApp) · 2ª contribuição',inicio:'Início',fone_ok:'Início',fone_pula:'Início',abertura:'Abertura',entrega:'Material e Pix',recusa:'Agora não',insiste:'Insistência',pago:'Presente',kitlista:'Oferta do Kit',kit:'Kit e 2ª contribuição',entrega_ds:'Material por R$ 9,90',preco:'Perguntou o preço',duvida:'Dúvida',golpe:'Desconfiança',fim_nao:'Não quis',pago2:'Fim',fim_sem_upsell:'Fim'};
 var SID=localStorage.getItem('pn_sid');if(!SID){SID=Date.now().toString(36)+Math.random().toString(36).slice(2,12);localStorage.setItem('pn_sid',SID)}
 S.sid=SID;if(!S.cob)S.cob={};
 try{S.origem=JSON.parse(localStorage.getItem('pn_origem')||'{}')}catch(x){S.origem={}}
@@ -236,14 +248,14 @@ function enviaFone(){
 async function cobranca(etapa){
   for(var n=0;;n++){
     try{
-      var r=await fetch(API+'/cobranca',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sid:S.sid,etapa:etapa,origem:S.origem})});
+      var r=await fetch(API+'/cobranca',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sid:S.sid,etapa:etapa,origem:S.origem,ds:S.ds||0})});
       if(r.ok)return await r.json();
     }catch(e){}
     await new Promise(function(ok){setTimeout(ok,Math.min(3000*(n+1),20000))});
   }
 }
 async function confere(){
-  var etapa=(S.bloco==='entrega'||S.bloco==='volta')?1:(S.bloco==='kit'||S.bloco==='volta2')?2:0,c=S.cob[etapa];
+  var etapa=(ponto(S.bloco)==='entrega'||S.bloco==='volta')?1:(ponto(S.bloco)==='kit'||S.bloco==='volta2')?2:0,c=S.cob[etapa];
   if(!c||S.fase!=='aguardando')return false;
   try{var j=await (await fetch(API+'/status?id='+c)).json();
     if(j.pago&&S.fase==='aguardando'){semOpcoes();ir(etapa===1?'pago':'pago2');return true}}catch(e){}
@@ -251,25 +263,50 @@ async function confere(){
 }
 setInterval(confere,5000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)confere()});
-function ir(b){ev('bloco',b,NOMES[b]||b);if(!ROTEIRO[b])ROTEIRO[b]=[];S.bloco=b;S.i=0;S.fase='rodando';save();roda()}
-// Provisório: no Leona quem classifica a resposta é uma IA
-function classifica(t){
-  t=t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
-  if(/\b(nao|nunca|depois|pare)\b/.test(t))return 'recusa';
-  if(/\b(sim|pode|claro|manda|mande|envia|envie|quero|ok|okay|bora|aceito|certo|ss|s)\b|👍/.test(t))return 'entrega';
-  return 'insiste';
+// se a pessoa não responde, o funil continua sozinho (mesmos tempos do fluxo original)
+function continua(){
+  if(rodando||(S.fase!=='aguardando'&&S.fase!=='fim')||!S.desde)return;
+  var L=SEGUE[S.ponto]||[],passou=(Date.now()-S.desde)/1000,k=-1;
+  for(var i=S.seg||0;i<L.length;i++)if(passou>=L[i][0])k=i;
+  if(k<0)return;
+  S.seg=k+1;semOpcoes();ir(L[k][1]);
+}
+setInterval(continua,5000);
+function ir(b){if(b==='entrega_ds'){S.ds=1;ev('bloco','entrega','Aceitou por R$ 9,90')}ev('bloco',b,NOMES[b]||NOMES[ponto(b)]||b);if(!ROTEIRO[b])ROTEIRO[b]=[];S.bloco=b;S.i=0;S.fase='rodando';save();roda()}
+// faz o papel das IAs do fluxo original, por palavras
+function limpa(t){return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+var NAO=/\b(nao|nunca|pare|dispenso|caro|sem dinheiro|engano)\b/,SIM=/\b(sim|pode|claro|manda|mande|envia|envie|quero|ok|okay|bora|aceito|certo|ss|s|gostei|amanha|depois)\b|👍/;
+function responde(t){
+  var x=limpa(t),pt=ponto(S.bloco);
+  if(pt==='entrega'||S.bloco==='volta'){
+    if(/golpe|confia|seguro|seguranca|fraude|medo|nexus|quem e/.test(x))return 'entrega_seguro';
+    if(/ja (paguei|fiz|enviei|mandei)|paguei|comprovante|ta pago|feito/.test(x))return 'entrega_japaguei';
+    if(/erro|nao (ta |esta )?(indo|vai|consigo|deu|funciona|aceita)|chave|copiar|como (pago|paga|faco)/.test(x))return 'entrega_erro';
+    if(/amanha|depois|semana|segunda|terca|quarta|quinta|sexta|sabado|domingo|dia \d|salario|receber|mais tarde|noite|fim do mes/.test(x))return 'entrega_promessa';
+    if(/^(ok|okay|ta|ta bom|blz|beleza|vou fazer|ja vou|certo|sim|👍)\b/.test(x))return 'entrega_ok';
+    return 'entrega_duvida';
+  }
+  if(pt==='recusa'||pt==='fim_nao'){if(NAO.test(x))return 'fim_nao';if(SIM.test(x))return 'entrega_ds';return 'recusa_nada'}
+  if(pt==='pago')return NAO.test(x)?'fim_sem_upsell':'kitlista';
+  if(pt==='kitlista')return NAO.test(x)?'fim_sem_upsell':'kit';
+  if(pt==='abertura'||pt==='insiste'||pt==='preco'||pt==='duvida'||pt==='golpe'||pt==='volta0'){
+    if(/golpe|confio|confiavel|verdade\?|fraude/.test(x))return 'golpe';
+    if(/preco|valor|quanto|custa|paga\?/.test(x))return 'preco';
+    if(/o que vem|como funciona|que vem|duvida|o que e/.test(x))return 'duvida';
+    if(NAO.test(x))return 'recusa';
+    if(SIM.test(x))return 'entrega';
+    return 'insiste';
+  }
+  return null;
 }
 document.getElementById('f').onsubmit=function(e){
   e.preventDefault();if(S.fase==='fone'){enviaFone();return}var t=inp.value.trim();if(!t)return;inp.value='';inp.oninput();
   semOpcoes();add({t:'txt',v:t,me:true});
-  if(S.fase==='aguardando'){var c=classifica(t);
-    if(S.bloco==='pago')ir(c==='recusa'?'fim_sem_upsell':'kitlista');
-    else if(S.bloco==='kitlista')ir(c==='recusa'?'fim_sem_upsell':'kit');
-    else if(S.bloco==='abertura'||S.bloco==='insiste'||S.bloco==='recusa'||S.bloco==='volta0')ir(c)}
+  if(S.fase==='aguardando'){var d=responde(t);if(d)ir(d)}
 };
 var inp0=document.getElementById('in');
 inp0.oninput=function(){if(S.fase==='fone'){var m=mascara(inp0.value);if(m!==inp0.value)inp0.value=m}var t=!!inp0.value.trim(),f=document.getElementById('f');f.classList.toggle('has',t);document.getElementById('snd').hidden=!t};
-var P=['M10 22C10 10 22 8 30 8c0 12-8 20-20 14M12 22l12-9','M52 14a8 8 0 1016 0 8 8 0 10-16 0','M18 62c8-14 24-10 26 0-8 10-20 10-26 0','M62 52c10 0 14 8 14 16-10 2-16-6-14-16']; 
+var P=['M10 22C10 10 22 8 30 8c0 12-8 20-20 14M12 22l12-9','M52 14a8 8 0 1016 0 8 8 0 10-16 0','M18 62c8-14 24-10 26 0-8 10-20 10-26 0','M62 52c10 0 14 8 14 16-10 2-16-6-14-16'];
 box.style.setProperty('--bg','url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="84" height="84" fill="none" stroke="#6b5b45" stroke-opacity=".11" stroke-width="1.400" stroke-linecap="round"><path d="'+P.join('')+'"/></svg>')+'")');
 S.hist.forEach(desenha);
 if(S.fase==='rodando')roda();else if(S.fase==='fone')pedeFone();else opcoes();
