@@ -31,7 +31,7 @@ const ROTEIRO={
  "abertura": [
   {
    "t": "txt",
-   "v": "Oi! Que alegria ter você aqui 🤍 Sou a assistente da Carla Menezes.\n\nA Carla é nutricionista e há mais de 8 anos ensina mulheres a comer salada que enche, sem gosto de dieta e sem passar vontade.\n\nSe você chegou até aqui, é porque quer comer melhor sem viver de alface com tomate, né? 🥗",
+   "v": "Oi! Que alegria ter você aqui 🤍 Eu sou a Carla Menezes.\n\nSou nutricionista e há mais de 8 anos ensino mulheres a comer salada que enche, sem gosto de dieta e sem passar vontade.\n\nSe você chegou até aqui, é porque quer comer melhor sem viver de alface com tomate, né? 🥗",
    "d": 4
   },
   {
@@ -40,7 +40,7 @@ const ROTEIRO={
   },
   {
    "t": "txt",
-   "v": "A Carla montou mais de 100 receitas de salada e molho que já ajudaram mais de 6.200 mulheres no Brasil!\n\n🥗✨ São receitas simples, baratas e que você faz com o que já tem na geladeira e na feira.\n\nEu vou te explicar como funciona o método dela, e como você pode contribuir com um valor simbólico pra manter esse trabalho vivo! Dá pra comer bem, desinchar e ainda gastar menos no mês 💚",
+   "v": "Eu montei mais de 100 receitas de salada e molho que já ajudaram mais de 6.200 mulheres no Brasil!\n\n🥗✨ São receitas simples, baratas e que você faz com o que já tem na geladeira e na feira.\n\nEu vou te explicar como funciona o meu método, e como você pode contribuir com um valor simbólico pra manter esse trabalho vivo! Dá pra comer bem, desinchar e ainda gastar menos no mês 💚",
    "d": 7
   },
   {
@@ -58,7 +58,7 @@ const ROTEIRO={
   },
   {
    "t": "txt",
-   "v": "Ela montou o passo a passo pra salada virar prato principal, com mais de 100 receitas de salada e molho 🥗\n\nOlha o que você vai receber 👇\n\n✅ 50 Saladas que Enchem: salada de prato principal, com proteína, custo e tempo de preparo\n✅ Saladas no Pote: a semana inteira pronta em 1 hora, dura até 5 dias\n✅ 50 Molhos que fazem salada virar comida (cremosos, cítricos, light, sem maionese)\n✅ Saladas para Desinchar: as que mais matam a fome e ajudam a emagrecer\n✅ Bônus: Saladas Detox e Saladas Doces\n✅ Tudo em PDF, direto no seu celular, pra sempre\n\n🎁 BÔNUS depois da sua contribuição: o *Cardápio de 7 Dias + Lista de Compras*, pra você não precisar pensar no que fazer de almoço e jantar\n\n👉 Tudo isso por uma contribuição simbólica de R$19,90, só hoje.",
+   "v": "Eu montei o passo a passo pra salada virar prato principal, com mais de 100 receitas de salada e molho 🥗\n\nOlha o que você vai receber 👇\n\n✅ 50 Saladas que Enchem: salada de prato principal, com proteína, custo e tempo de preparo\n✅ Saladas no Pote: a semana inteira pronta em 1 hora, dura até 5 dias\n✅ 50 Molhos que fazem salada virar comida (cremosos, cítricos, light, sem maionese)\n✅ Saladas para Desinchar: as que mais matam a fome e ajudam a emagrecer\n✅ Bônus: Saladas Detox e Saladas Doces\n✅ Tudo em PDF, direto no seu celular, pra sempre\n\n🎁 BÔNUS depois da sua contribuição: o *Cardápio de 7 Dias + Lista de Compras*, pra você não precisar pensar no que fazer de almoço e jantar\n\n👉 Tudo isso por uma contribuição simbólica de R$19,90, só hoje.",
    "d": 8
   },
   {
@@ -147,7 +147,7 @@ const ROTEIRO={
  "entrega": [
   {
    "t": "txt",
-   "v": "Certinhoo, meu amor! 💖 Por favor, faça a contribuição assim que receber. 🥰\n\nNosso projeto de receitas é voltado pra EDUCAÇÃO: quanto mais mulheres aprenderem a comer bem com o que tem em casa, menos gente vive de comida pronta e ultraprocessado.\n\nSua contribuição ajuda a Carla a continuar produzindo conteúdo e alcançando mais gente. 💚\n\nLembre-se: você recebe primeiro porque confiamos em você. 🙏",
+   "v": "Certinhoo, meu amor! 💖 Por favor, faça a contribuição assim que receber. 🥰\n\nNosso projeto de receitas é voltado pra EDUCAÇÃO: quanto mais mulheres aprenderem a comer bem com o que tem em casa, menos gente vive de comida pronta e ultraprocessado.\n\nSua contribuição me ajuda a continuar produzindo conteúdo e alcançando mais gente. 💚\n\nLembre-se: você recebe primeiro porque confiamos em você. 🙏",
    "d": 6
   },
   {
@@ -210,7 +210,7 @@ const ROTEIRO={
   },
   {
    "t": "txt",
-   "v": "🎁 AGORA QUE VOCÊ JÁ TEM TODO O MATERIAL...\n\nA Carla confia 100% na sua honestidade 🤍\n\nContribua com o valor que o seu coração mandar:\n\n💚 R$19,90 - Contribuição básica\n💚 R$24,90 - Contribuição padrão (mais enviada)\n💚 R$29,90 - Contribuição generosa\n💚 R$39,90 - Contribuição abençoada\n💚 R$49,90 - Contribuição especial: Valorização do Meu Trabalho 🥰\n\nO que seu Coração Mandar ❤️\n\n🎁 E assim que você me mandar o comprovante, eu te mando o seu presente: o *Cardápio de 7 Dias + Lista de Compras*. Almoço e jantar da semana inteira já montados com as receitas, e a lista do que comprar na feira. É o que mais faz falta pra quem tá começando 💚",
+   "v": "🎁 AGORA QUE VOCÊ JÁ TEM TODO O MATERIAL...\n\nEu confio 100% na sua honestidade 🤍\n\nContribua com o valor que o seu coração mandar:\n\n💚 R$19,90 - Contribuição básica\n💚 R$24,90 - Contribuição padrão (mais enviada)\n💚 R$29,90 - Contribuição generosa\n💚 R$39,90 - Contribuição abençoada\n💚 R$49,90 - Contribuição especial: Valorização do Meu Trabalho 🥰\n\nO que seu Coração Mandar ❤️\n\n🎁 E assim que o seu Pix cair, a gente identifica o pagamento automaticamente e eu te mando o seu presente: o *Cardápio de 7 Dias + Lista de Compras*. Almoço e jantar da semana inteira já montados com as receitas, e a lista do que comprar na feira. É o que mais faz falta pra quem tá começando 💚",
    "d": 7
   },
   {
@@ -219,7 +219,7 @@ const ROTEIRO={
   },
   {
    "t": "audio",
-   "v": "https://track.nexustracker.online/f/s19bc0000de/pedido-carla-humanizado.mp3",
+   "v": "https://track.nexustracker.online/f/s19bc0000de/pedido-v4.mp3",
    "cap": ""
   },
   {
@@ -276,14 +276,14 @@ const ROTEIRO={
   },
   {
    "t": "txt",
-   "v": "Fico no aguardo da sua contribuição de coração 😘\n\n*Depois que mandar o pix, me manda o comprovante aqui por gentileza. Certo, meu anjo?🙏*",
+   "v": "Fico no aguardo da sua contribuição de coração 😘\n\n*Não precisa mandar comprovante: assim que você fizer o Pix, a gente identifica o pagamento automaticamente, meu anjo 🙏*",
    "d": 4
   }
  ],
  "entrega_ds": [
   {
    "t": "txt",
-   "v": "Certinhoo, meu amor! 💖 Por favor, faça a contribuição assim que receber. 🥰\n\nNosso projeto de receitas é voltado pra EDUCAÇÃO: quanto mais mulheres aprenderem a comer bem com o que tem em casa, menos gente vive de comida pronta e ultraprocessado.\n\nSua contribuição ajuda a Carla a continuar produzindo conteúdo e alcançando mais gente. 💚\n\nLembre-se: você recebe primeiro porque confiamos em você. 🙏",
+   "v": "Certinhoo, meu amor! 💖 Por favor, faça a contribuição assim que receber. 🥰\n\nNosso projeto de receitas é voltado pra EDUCAÇÃO: quanto mais mulheres aprenderem a comer bem com o que tem em casa, menos gente vive de comida pronta e ultraprocessado.\n\nSua contribuição me ajuda a continuar produzindo conteúdo e alcançando mais gente. 💚\n\nLembre-se: você recebe primeiro porque confiamos em você. 🙏",
    "d": 6
   },
   {
@@ -346,7 +346,7 @@ const ROTEIRO={
   },
   {
    "t": "txt",
-   "v": "🎁 AGORA QUE VOCÊ JÁ TEM TODO O MATERIAL...\n\nA Carla confia 100% na sua honestidade 🤍\n\nContribua com o valor que o seu coração mandar:\n\n💚 R$9,90 - Contribuição básica\n💚 R$14,90 - Contribuição padrão (mais enviada)\n💚 R$19,90 - Contribuição generosa\n💚 R$24,90 - Contribuição abençoada\n💚 R$39,90 - Contribuição especial: Valorização do Meu Trabalho 🥰\n\nO que seu Coração Mandar ❤️\n\n🎁 E assim que você me mandar o comprovante, eu te mando o seu presente: o *Cardápio de 7 Dias + Lista de Compras*. Almoço e jantar da semana inteira já montados com as receitas, e a lista do que comprar na feira. É o que mais faz falta pra quem tá começando 💚",
+   "v": "🎁 AGORA QUE VOCÊ JÁ TEM TODO O MATERIAL...\n\nEu confio 100% na sua honestidade 🤍\n\nContribua com o valor que o seu coração mandar:\n\n💚 R$9,90 - Contribuição básica\n💚 R$14,90 - Contribuição padrão (mais enviada)\n💚 R$19,90 - Contribuição generosa\n💚 R$24,90 - Contribuição abençoada\n💚 R$39,90 - Contribuição especial: Valorização do Meu Trabalho 🥰\n\nO que seu Coração Mandar ❤️\n\n🎁 E assim que o seu Pix cair, a gente identifica o pagamento automaticamente e eu te mando o seu presente: o *Cardápio de 7 Dias + Lista de Compras*. Almoço e jantar da semana inteira já montados com as receitas, e a lista do que comprar na feira. É o que mais faz falta pra quem tá começando 💚",
    "d": 7
   },
   {
@@ -403,14 +403,14 @@ const ROTEIRO={
   },
   {
    "t": "txt",
-   "v": "Fico no aguardo da sua contribuição de coração 😘\n\n*Depois que mandar o pix, me manda o comprovante aqui por gentileza. Certo, meu anjo?🙏*",
+   "v": "Fico no aguardo da sua contribuição de coração 😘\n\n*Não precisa mandar comprovante: assim que você fizer o Pix, a gente identifica o pagamento automaticamente, meu anjo 🙏*",
    "d": 4
   }
  ],
  "entrega_f1": [
   {
    "t": "txt",
-   "v": "Oii consegue me mandar o comprovante, meu anjo? Assim que chegar, eu já te mando o seu presente 🎁",
+   "v": "Oii, conseguiu fazer o Pix, meu anjo? Assim que cair, a gente identifica automaticamente e eu já te mando o seu presente 🎁",
    "d": 3
   }
  ],
@@ -432,7 +432,7 @@ const ROTEIRO={
  "entrega_f3": [
   {
    "t": "txt",
-   "v": "Eu fiz algo que quase ninguém faz: enviei antes de receber.\nPreciso contar com você pra isso continuar funcionando... Me manda o comprovante quando fizer, por favor, que o seu presente (o *Cardápio de 7 Dias + Lista de Compras* 🎁) vai na hora pra você\n\n*PIX*\nNome: Fonts Nexus Ltda (a minha empresa)\nValor: R$19,90 ou o valor que o seu coração mandar\nO código está logo abaixo 👇",
+   "v": "Eu fiz algo que quase ninguém faz: enviei antes de receber.\nPreciso contar com você pra isso continuar funcionando... Assim que você fizer o Pix, a gente identifica o pagamento automaticamente, e o seu presente (o *Cardápio de 7 Dias + Lista de Compras* 🎁) vai na hora pra você\n\n*PIX*\nNome: Fonts Nexus Ltda (a minha empresa)\nValor: R$19,90 ou o valor que o seu coração mandar\nO código está logo abaixo 👇",
    "d": 4
   },
   {
@@ -447,7 +447,7 @@ const ROTEIRO={
  "entrega_f4": [
   {
    "t": "txt",
-   "v": "Confiei em você, e ainda confio.\nMas preciso do seu retorno pra saber se tá tudo bem.\nMe manda o comprovante ou me conta o que aconteceu\n\n*PIX*\nNome: Fonts Nexus Ltda (a minha empresa)\nValor: R$19,90 ou o valor que o seu coração mandar\nO código está logo abaixo 👇\n\nO presente que eu separei pra você continua guardado, viu? Assim que o comprovante chegar, ele é seu 🎁",
+   "v": "Confiei em você, e ainda confio.\nMas preciso do seu retorno pra saber se tá tudo bem.\nSe aconteceu alguma coisa, me conta\n\n*PIX*\nNome: Fonts Nexus Ltda (a minha empresa)\nValor: R$19,90 ou o valor que o seu coração mandar\nO código está logo abaixo 👇\n\nO presente que eu separei pra você continua guardado, viu? Assim que o Pix cair, a gente identifica automaticamente e ele é seu 🎁",
    "d": 4
   },
   {
@@ -555,7 +555,7 @@ const ROTEIRO={
   },
   {
    "t": "audio",
-   "v": "https://track.nexustracker.online/f/s19bc0000de/kit-carla-humanizado.mp3",
+   "v": "https://track.nexustracker.online/f/s19bc0000de/kit-v2.mp3",
    "cap": ""
   },
   {
@@ -564,7 +564,11 @@ const ROTEIRO={
   },
   {
    "t": "txt",
-   "v": "Posso te mostrar rapidinho o que tem dentro? 🥗",
+   "v": "Vou te mostrar rapidinho o que tem dentro 🥗",
+   "d": 3
+  },
+  {
+   "t": "wait",
    "d": 3
   }
  ],
@@ -662,7 +666,7 @@ const ROTEIRO={
   },
   {
    "t": "txt",
-   "v": "Desde já agradeço sua contribuição 😚\n*Lembra de me mandar o comprovante por favor* 🙏🙏",
+   "v": "Desde já agradeço sua contribuição 😚\n*Não precisa mandar comprovante, o pagamento é identificado automaticamente* 🙏🙏",
    "d": 3
   },
   {
@@ -828,4 +832,4 @@ const ROTEIRO={
   }
  ]
 };
-const SEGUE={"abertura": [[360, "abertura_f1"], [540, "abertura_f2"], [1260, "abertura_f3"]], "entrega": [[3600, "entrega_f1"], [14400, "entrega_f2"], [36000, "entrega_f3"], [79200, "entrega_f4"], [165600, "entrega_f5"], [208800, "entrega_f6"]], "pago": [[10800, "kitlista"]], "kitlista": [[7200, "kit"]], "kit": [[7200, "kit_f1"], [18000, "kit_f2"]], "pago2": [[18000, "pago2_f1"]]};
+const SEGUE={"abertura": [[360, "abertura_f1"], [540, "abertura_f2"], [1260, "abertura_f3"]], "entrega": [[3600, "entrega_f1"], [14400, "entrega_f2"], [36000, "entrega_f3"], [79200, "entrega_f4"], [165600, "entrega_f5"], [208800, "entrega_f6"]], "pago": [[1, "kitlista"]], "kitlista": [[7200, "kit"]], "kit": [[7200, "kit_f1"], [18000, "kit_f2"]], "pago2": [[18000, "pago2_f1"]]};

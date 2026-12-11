@@ -183,6 +183,7 @@ async function roda(){
   }
   rodando=false;
   if(S.bloco==='fone_ok'||S.bloco==='fone_pula'){ir('abertura');return}
+  if(S.bloco==='pago'){ir('kitlista');return}
   if(S.bloco==='inicio'){S.fase='fone';save();pedeFone();return}
   var pt=ponto(S.bloco);S.fase=(pt==='pago2'||pt==='fim_sem_upsell')?'fim':'aguardando';
   if(S.ponto!==pt){S.ponto=pt;S.desde=Date.now();S.seg=0}
@@ -193,8 +194,7 @@ var SIMNAO=[['✅ Sim, pode enviar!','entrega'],['Agora não','recusa']];
 var OPCOES={abertura:SIMNAO,insiste:SIMNAO,preco:SIMNAO,duvida:SIMNAO,golpe:SIMNAO,volta0:SIMNAO,
   recusa:[['✅ Sim, quero por R$ 9,90','entrega_ds'],['Não, obrigada(o)','fim_nao']],
   fim_nao:[['🥗 Mudei de ideia, pode enviar','entrega_ds']],
-  pago:[['✅ Pode mostrar!','kitlista'],['Agora não','fim_sem_upsell']],
-  kitlista:[['✅ SIM, quero o Kit','kit'],['Agora não','fim_sem_upsell']]};
+  kitlista:[['✅ SIM, quero o Kit','kit']]};
 // em que ponto do funil a pessoa está (as continuações e respostas não mudam o ponto)
 function ponto(b){
   if(b==='entrega_ds'||/^entrega_/.test(b))return 'entrega';
